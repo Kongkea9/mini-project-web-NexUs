@@ -1,190 +1,357 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact — Nexus Store</title>
-  <meta name="description" content="Get in touch with Nexus Store. We're here to help with any questions or support needs." />
- <link rel="stylesheet" href="/src/output.css" />
-</head>
-<body>
-  <div id="navbar-placeholder"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — Nexus Store</title>
+    <meta
+      name="description"
+      content="Get in touch with Nexus Store. We're here to help with any questions or support needs."
+    />
+    <link rel="stylesheet" href="/src/output.css" />
+  </head>
+  <body>
+    <div id="navbar-placeholder"></div>
 
-  <div class="page-header">
-    <div class="container">
-      <div class="breadcrumb" style="margin-bottom:1rem"><a href="index.html">Home</a><span class="sep">›</span><span>Contact</span></div>
-      <h1>Get in Touch</h1>
-      <p>We'd love to hear from you</p>
-    </div>
-  </div>
-
-  <section class="section">
-    <div class="container">
-      <div class="contact-grid">
-        <!-- LEFT -->
-        <div class="reveal">
-          <div class="section-label">Reach Out</div>
-          <h2 class="section-title" style="margin-bottom:0.5rem">We're Here<br>to Help</h2>
-          <p style="color:var(--color-muted-2);font-weight:300;margin-bottom:2rem">Whether you have a question about an order, need tech advice, or just want to say hi — our team is ready to assist.</p>
-
-          <div class="contact-info-card">
-            <div class="contact-icon">📧</div>
-            <div>
-              <div class="contact-info-title">Email Us</div>
-              <div class="contact-info-text">hello@nexusstore.com</div>
-              <div class="contact-info-text">support@nexusstore.com</div>
-            </div>
-          </div>
-          <div class="contact-info-card">
-            <div class="contact-icon">📞</div>
-            <div>
-              <div class="contact-info-title">Call Us</div>
-              <div class="contact-info-text">+1 (555) 123-4567</div>
-              <div class="contact-info-text">Mon–Fri, 9am–6pm EST</div>
-            </div>
-          </div>
-          <div class="contact-info-card">
-            <div class="contact-icon">📍</div>
-            <div>
-              <div class="contact-info-title">Visit Us</div>
-              <div class="contact-info-text">123 Tech Boulevard, Suite 400</div>
-              <div class="contact-info-text">San Francisco, CA 94105</div>
-            </div>
-          </div>
-          <div class="contact-info-card">
-            <div class="contact-icon">⏰</div>
-            <div>
-              <div class="contact-info-title">Support Hours</div>
-              <div class="contact-info-text">24/7 Live Chat Available</div>
-              <div class="contact-info-text">Phone: Mon–Fri 9am–6pm</div>
-            </div>
-          </div>
-
-          <div style="margin-top:1.5rem">
-            <div style="font-family:var(--font-syne);font-weight:700;margin-bottom:1rem;font-size:0.9rem">Follow Us</div>
-            <div style="display:flex;gap:0.8rem">
-              <a href="#" class="social-btn" title="Twitter">𝕏</a>
-              <a href="#" class="social-btn" title="LinkedIn">in</a>
-              <a href="#" class="social-btn" title="Facebook">f</a>
-              <a href="#" class="social-btn" title="YouTube">▶</a>
-              <a href="#" class="social-btn" title="Instagram">◉</a>
-            </div>
-          </div>
+    <div class="page-header">
+      <div class="container">
+        <div class="breadcrumb" style="margin-bottom: 1rem">
+          <a href="index.html">Home</a><span class="sep">›</span
+          ><span>Contact</span>
         </div>
+        <h1>Get in Touch</h1>
+        <p>We'd love to hear from you</p>
+      </div>
+    </div>
 
-        <!-- RIGHT: FORM -->
-        <div class="reveal reveal-delay-2">
-          <div class="contact-form-card">
-            <h3 style="font-size:1.4rem;font-weight:800;margin-bottom:0.3rem">Send a Message</h3>
-            <p style="font-size:0.85rem;color:var(--color-muted);margin-bottom:2rem">We typically respond within 2 hours.</p>
-            <form id="contact-form" onsubmit="handleContactSubmit(event)">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-                <div class="form-group">
-                  <label class="form-label">First Name *</label>
-                  <input type="text" class="form-input" placeholder="John" required />
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- LEFT -->
+          <div class="reveal">
+            <div class="section-label">Reach Out</div>
+            <h2 class="section-title" style="margin-bottom: 0.5rem">
+              We're Here<br />to Help
+            </h2>
+            <p
+              style="
+                color: var(--color-muted-2);
+                font-weight: 300;
+                margin-bottom: 2rem;
+              "
+            >
+              Whether you have a question about an order, need tech advice, or
+              just want to say hi — our team is ready to assist.
+            </p>
+
+            <div class="contact-info-card">
+              <div class="contact-icon">📧</div>
+              <div>
+                <div class="contact-info-title">Email Us</div>
+                <div class="contact-info-text">hello@nexusstore.com</div>
+                <div class="contact-info-text">support@nexusstore.com</div>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-icon">📞</div>
+              <div>
+                <div class="contact-info-title">Call Us</div>
+                <div class="contact-info-text">+1 (555) 123-4567</div>
+                <div class="contact-info-text">Mon–Fri, 9am–6pm EST</div>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-icon">📍</div>
+              <div>
+                <div class="contact-info-title">Visit Us</div>
+                <div class="contact-info-text">
+                  123 Tech Boulevard, Suite 400
+                </div>
+                <div class="contact-info-text">San Francisco, CA 94105</div>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-icon">⏰</div>
+              <div>
+                <div class="contact-info-title">Support Hours</div>
+                <div class="contact-info-text">24/7 Live Chat Available</div>
+                <div class="contact-info-text">Phone: Mon–Fri 9am–6pm</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem">
+              <div
+                style="
+                  font-family: var(--font-syne);
+                  font-weight: 700;
+                  margin-bottom: 1rem;
+                  font-size: 0.9rem;
+                "
+              >
+                Follow Us
+              </div>
+              <div style="display: flex; gap: 0.8rem">
+                <a href="#" class="social-btn" title="Twitter">𝕏</a>
+                <a href="#" class="social-btn" title="LinkedIn">in</a>
+                <a href="#" class="social-btn" title="Facebook">f</a>
+                <a href="#" class="social-btn" title="YouTube">▶</a>
+                <a href="#" class="social-btn" title="Instagram">◉</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: FORM -->
+          <div class="reveal reveal-delay-2">
+            <div class="contact-form-card">
+              <h3
+                style="
+                  font-size: 1.4rem;
+                  font-weight: 800;
+                  margin-bottom: 0.3rem;
+                "
+              >
+                Send a Message
+              </h3>
+              <p
+                style="
+                  font-size: 0.85rem;
+                  color: var(--color-muted);
+                  margin-bottom: 2rem;
+                "
+              >
+                We typically respond within 2 hours.
+              </p>
+              <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 1rem;
+                  "
+                >
+                  <div class="form-group">
+                    <label class="form-label">First Name *</label>
+                    <input
+                      type="text"
+                      class="form-input"
+                      placeholder="John"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Last Name *</label>
+                    <input
+                      type="text"
+                      class="form-input"
+                      placeholder="Doe"
+                      required
+                    />
+                  </div>
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Last Name *</label>
-                  <input type="text" class="form-input" placeholder="Doe" required />
+                  <label class="form-label">Email Address *</label>
+                  <input
+                    type="email"
+                    class="form-input"
+                    placeholder="john@example.com"
+                    required
+                  />
                 </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Email Address *</label>
-                <input type="email" class="form-input" placeholder="john@example.com" required />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Subject *</label>
-                <select class="form-input">
-                  <option value="">Select a topic...</option>
-                  <option>Order Inquiry</option>
-                  <option>Technical Support</option>
-                  <option>Returns & Refunds</option>
-                  <option>Product Question</option>
-                  <option>Partnership</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Order Number (optional)</label>
-                <input type="text" class="form-input" placeholder="NX-XXXXXXXX" />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Message *</label>
-                <textarea class="form-input" rows="5" placeholder="Tell us how we can help you..." required></textarea>
-              </div>
-              <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:0.9rem;font-size:1rem">Send Message →</button>
-            </form>
+                <div class="form-group">
+                  <label class="form-label">Subject *</label>
+                  <select class="form-input">
+                    <option value="">Select a topic...</option>
+                    <option>Order Inquiry</option>
+                    <option>Technical Support</option>
+                    <option>Returns & Refunds</option>
+                    <option>Product Question</option>
+                    <option>Partnership</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Order Number (optional)</label>
+                  <input
+                    type="text"
+                    class="form-input"
+                    placeholder="NX-XXXXXXXX"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Message *</label>
+                  <textarea
+                    class="form-input"
+                    rows="5"
+                    placeholder="Tell us how we can help you..."
+                    required
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="btn-primary"
+                  style="
+                    width: 100%;
+                    justify-content: center;
+                    padding: 0.9rem;
+                    font-size: 1rem;
+                  "
+                >
+                  Send Message →
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- MAP PLACEHOLDER -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="map-placeholder reveal">
-        <div class="map-grid"></div>
-        <div style="position:relative;z-index:1;text-align:center">
-          <div style="font-size:3rem;margin-bottom:0.5rem">📍</div>
-          <div style="font-family:var(--font-syne);font-weight:700;margin-bottom:0.3rem">Nexus Store HQ</div>
-          <div style="font-size:0.85rem;color:var(--color-muted)">123 Tech Boulevard, San Francisco, CA 94105</div>
-          <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-outline" style="margin-top:1rem;display:inline-flex">Open in Maps →</a>
+    <!-- MAP PLACEHOLDER -->
+    <section class="section" style="padding-top: 0">
+      <div class="container">
+        <div class="map-placeholder reveal">
+          <div class="map-grid"></div>
+          <div style="position: relative; z-index: 1; text-align: center">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem">📍</div>
+            <div
+              style="
+                font-family: var(--font-syne);
+                font-weight: 700;
+                margin-bottom: 0.3rem;
+              "
+            >
+              Nexus Store HQ
+            </div>
+            <div style="font-size: 0.85rem; color: var(--color-muted)">
+              123 Tech Boulevard, San Francisco, CA 94105
+            </div>
+            <a
+              href="https://maps.google.com"
+              target="_blank"
+              rel="noopener"
+              class="btn-outline"
+              style="margin-top: 1rem; display: inline-flex"
+              >Open in Maps →</a
+            >
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div style="text-align:center;margin-bottom:3rem" class="reveal">
-        <div class="section-label" style="justify-content:center">Quick Answers</div>
-        <h2 class="section-title">Frequently Asked Questions</h2>
+    <!-- FAQ -->
+    <section class="section" style="padding-top: 0">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 3rem" class="reveal">
+          <div class="section-label" style="justify-content: center">
+            Quick Answers
+          </div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div
+          style="max-width: 800px; margin: 0 auto"
+          class="reveal reveal-delay-1"
+        >
+          <div class="accordion-item">
+            <button class="accordion-trigger">
+              How long does shipping take? <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>
+                Standard shipping takes 3–5 business days. Express shipping (1–2
+                days) is available at checkout. Orders over $99 qualify for free
+                standard shipping. Same-day delivery is available in select
+                major cities.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger">
+              What is your return policy? <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>
+                We offer a 30-day hassle-free return policy. If you're not
+                completely satisfied with your purchase, simply contact us and
+                we'll arrange a free return pickup. Full refund is processed
+                within 3–5 business days of receiving the return.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger">
+              Are your products authentic and covered by warranty?
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>
+                Absolutely. Every product we sell is 100% authentic and comes
+                with the full manufacturer's warranty. We have direct
+                partnerships with Apple, Samsung, Sony, Google, and all major
+                brands we carry. We also offer extended warranty options at
+                checkout.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger">
+              Do you ship internationally? <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>
+                Yes! We ship to over 40 countries worldwide. International
+                shipping costs and delivery times vary by destination. All
+                applicable customs duties and taxes are the responsibility of
+                the customer. We provide full tracking for all international
+                orders.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger">
+              Can I track my order? <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>
+                Yes, once your order ships you'll receive a confirmation email
+                with a tracking number. You can track your package in real-time
+                through our website or directly on the carrier's website. We
+                partner with FedEx, UPS, and DHL for reliable delivery.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger">
+              What payment methods do you accept?
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>
+                We accept all major credit/debit cards (Visa, Mastercard, Amex),
+                PayPal, Apple Pay, Google Pay, and bank transfers. All
+                transactions are secured with 256-bit SSL encryption. Buy Now
+                Pay Later options (Klarna, Afterpay) are also available.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div style="max-width:800px;margin:0 auto" class="reveal reveal-delay-1">
-        <div class="accordion-item">
-          <button class="accordion-trigger">How long does shipping take? <span class="accordion-icon">+</span></button>
-          <div class="accordion-content"><p>Standard shipping takes 3–5 business days. Express shipping (1–2 days) is available at checkout. Orders over $99 qualify for free standard shipping. Same-day delivery is available in select major cities.</p></div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-trigger">What is your return policy? <span class="accordion-icon">+</span></button>
-          <div class="accordion-content"><p>We offer a 30-day hassle-free return policy. If you're not completely satisfied with your purchase, simply contact us and we'll arrange a free return pickup. Full refund is processed within 3–5 business days of receiving the return.</p></div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-trigger">Are your products authentic and covered by warranty? <span class="accordion-icon">+</span></button>
-          <div class="accordion-content"><p>Absolutely. Every product we sell is 100% authentic and comes with the full manufacturer's warranty. We have direct partnerships with Apple, Samsung, Sony, Google, and all major brands we carry. We also offer extended warranty options at checkout.</p></div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-trigger">Do you ship internationally? <span class="accordion-icon">+</span></button>
-          <div class="accordion-content"><p>Yes! We ship to over 40 countries worldwide. International shipping costs and delivery times vary by destination. All applicable customs duties and taxes are the responsibility of the customer. We provide full tracking for all international orders.</p></div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-trigger">Can I track my order? <span class="accordion-icon">+</span></button>
-          <div class="accordion-content"><p>Yes, once your order ships you'll receive a confirmation email with a tracking number. You can track your package in real-time through our website or directly on the carrier's website. We partner with FedEx, UPS, and DHL for reliable delivery.</p></div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-trigger">What payment methods do you accept? <span class="accordion-icon">+</span></button>
-          <div class="accordion-content"><p>We accept all major credit/debit cards (Visa, Mastercard, Amex), PayPal, Apple Pay, Google Pay, and bank transfers. All transactions are secured with 256-bit SSL encryption. Buy Now Pay Later options (Klarna, Afterpay) are also available.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <div id="footer-placeholder"></div>
+    <div id="footer-placeholder"></div>
     <script src="../javascript/components.js"></script>
-  <script src="../javascript//main.js"></script>
-  <script>
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      const btn = e.target.querySelector('button[type=submit]');
-      btn.textContent = 'Sending...'; btn.disabled = true;
-      setTimeout(() => {
-        showToast('Message sent! We\'ll respond within 2 hours.');
-        e.target.reset();
-        btn.textContent = 'Send Message →'; btn.disabled = false;
-      }, 1500);
-    }
-  </script>
-</body>
+    <script src="../javascript//main.js"></script>
+    <script>
+      function handleContactSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector("button[type=submit]");
+        btn.textContent = "Sending...";
+        btn.disabled = true;
+        setTimeout(() => {
+          showToast("Message sent! We'll respond within 2 hours.");
+          e.target.reset();
+          btn.textContent = "Send Message →";
+          btn.disabled = false;
+        }, 1500);
+      }
+    </script>
+  </body>
 </html>

@@ -1,4 +1,3 @@
-// Shared navbar HTML
 const NAVBAR_HTML = `
 <nav class="navbar">
   <a href="index.html" class="nav-logo">NEXUS<span style="color:var(--color-accent-2)">.</span></a>
@@ -98,10 +97,9 @@ const FOOTER_HTML = `
 </footer>
 `;
 
-// Inject navbar and footer on page load
-document.addEventListener('DOMContentLoaded', () => {
-  const navPlaceholder = document.getElementById('navbar-placeholder');
-  const footerPlaceholder = document.getElementById('footer-placeholder');
+document.addEventListener("DOMContentLoaded", () => {
+  const navPlaceholder = document.getElementById("navbar-placeholder");
+  const footerPlaceholder = document.getElementById("footer-placeholder");
   if (navPlaceholder) navPlaceholder.innerHTML = NAVBAR_HTML;
   if (footerPlaceholder) footerPlaceholder.innerHTML = FOOTER_HTML;
 });
