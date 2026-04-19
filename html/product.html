@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Detail — Nexus Store</title>
+  <meta name="description" content="Premium tech product with full specifications, gallery, and reviews." />
+  <link rel="stylesheet" href="/src/output.css" />
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <section class="section" style="padding-top:8rem">
+    <div class="container">
+      <div class="breadcrumb" style="margin-bottom:2rem">
+        <a href="index.html">Home</a><span class="sep">›</span>
+        <a href="shop.html">Shop</a><span class="sep">›</span>
+        <span id="bc-name">Product</span>
+      </div>
+
+      <div class="product-detail-grid">
+        <!-- GALLERY -->
+        <div class="detail-gallery">
+          <div class="gallery-main">
+            <img src="" alt="Product" id="main-img" />
+          </div>
+          <div class="gallery-thumbs" id="thumbs"></div>
+        </div>
+
+        <!-- INFO -->
+        <div class="product-detail-info">
+          <div class="category-tag" id="detail-cat"></div>
+          <h1 id="detail-name"></h1>
+          <div class="product-rating" style="margin-bottom:1rem">
+            <span class="stars" id="detail-stars"></span>
+            <span id="detail-reviews" style="font-size:0.85rem;color:var(--color-muted)"></span>
+            <span style="font-size:0.85rem;color:var(--color-accent-3);margin-left:0.5rem" id="detail-stock"></span>
+          </div>
+          <div class="product-price" style="margin-bottom:1.5rem">
+            <span class="price" style="font-size:2rem" id="detail-price"></span>
+            <span class="price-old" id="detail-old-price"></span>
+            <span class="price-discount" id="detail-discount"></span>
+          </div>
+          <p id="detail-desc" style="color:var(--color-muted-2);font-weight:300;margin-bottom:1.5rem"></p>
+
+          <!-- Colors -->
+          <div id="color-section" style="margin-bottom:1.5rem">
+            <div style="font-size:0.85rem;font-weight:600;margin-bottom:0.8rem">Color: <span id="color-name">Space Black</span></div>
+            <div style="display:flex;gap:0.8rem" id="color-swatches"></div>
+          </div>
+
+          <!-- Variants -->
+          <div id="variant-section" style="margin-bottom:1.5rem">
+            <div style="font-size:0.85rem;font-weight:600;margin-bottom:0.8rem">Storage</div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap" id="variants"></div>
+          </div>
+
+          <!-- Quantity + Cart -->
+          <div style="margin-bottom:1.5rem">
+            <div style="font-size:0.85rem;font-weight:600;margin-bottom:0.8rem">Quantity</div>
+            <div class="quantity-control">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <input type="number" class="qty-input" id="qty" value="1" min="1" max="10" />
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <div class="add-cart-section">
+            <button class="btn-primary" style="flex:1;justify-content:center;padding:0.9rem 2rem;font-size:1rem" onclick="handleAddCart()">Add to Cart 🛒</button>
+            <button class="wishlist-btn" onclick="handleWishlist()">♡</button>
+          </div>
+
+          <div class="delivery-info">
+            <div class="delivery-row"><span>🚚</span><span>Free delivery on orders over $99</span></div>
+            <div class="delivery-row"><span>↩</span><span>Free 30-day returns</span></div>
+            <div class="delivery-row"><span>🛡</span><span>2-year warranty included</span></div>
+            <div class="delivery-row"><span>✓</span><span>Authentic product guarantee</span></div>
+          </div>
+
+          <!-- Specs -->
+          <div style="margin-top:2rem">
+            <div style="font-size:0.85rem;font-weight:600;margin-bottom:1rem">Key Specifications</div>
+            <div class="spec-grid" id="spec-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div style="margin-top:5rem">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tab-desc">Description</button>
+          <button class="tab-btn" data-tab="tab-specs">Full Specs</button>
+          <button class="tab-btn" data-tab="tab-reviews">Reviews</button>
+        </div>
+
+        <div id="tab-desc" class="tab-panel active">
+          <div style="max-width:700px" id="full-desc"></div>
+        </div>
+
+        <div id="tab-specs" class="tab-panel">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--color-glass-border);border-radius:var(--radius-custom);overflow:hidden;max-width:700px" id="full-specs"></div>
+        </div>
+
+        <div id="tab-reviews" class="tab-panel">
+          <div style="display:grid;grid-template-columns:200px 1fr;gap:3rem;margin-bottom:2rem">
+            <div style="text-align:center">
+              <div class="big-rating" id="avg-rating"></div>
+              <div class="stars" style="font-size:1.2rem;margin:0.5rem 0" id="avg-stars"></div>
+              <div style="font-size:0.85rem;color:var(--color-muted)" id="total-reviews"></div>
+            </div>
+            <div>
+              <div class="rating-bar"><span style="font-size:0.8rem;min-width:30px;color:var(--color-muted)">5★</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:72%"></div></div><span style="font-size:0.8rem;color:var(--color-muted);min-width:30px">72%</span></div>
+              <div class="rating-bar"><span style="font-size:0.8rem;min-width:30px;color:var(--color-muted)">4★</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:18%"></div></div><span style="font-size:0.8rem;color:var(--color-muted);min-width:30px">18%</span></div>
+              <div class="rating-bar"><span style="font-size:0.8rem;min-width:30px;color:var(--color-muted)">3★</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:7%"></div></div><span style="font-size:0.8rem;color:var(--color-muted);min-width:30px">7%</span></div>
+              <div class="rating-bar"><span style="font-size:0.8rem;min-width:30px;color:var(--color-muted)">2★</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:2%"></div></div><span style="font-size:0.8rem;color:var(--color-muted);min-width:30px">2%</span></div>
+              <div class="rating-bar"><span style="font-size:0.8rem;min-width:30px;color:var(--color-muted)">1★</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:1%"></div></div><span style="font-size:0.8rem;color:var(--color-muted);min-width:30px">1%</span></div>
+            </div>
+          </div>
+          <div id="reviews-list"></div>
+        </div>
+      </div>
+
+      <!-- RELATED -->
+      <div style="margin-top:5rem">
+        <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:2rem">Related Products</h2>
+        <div class="grid-4" id="related-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+   <script src="../javascript/components.js"></script>
+  <script src="../javascript//main.js"></script>
+  <script>
+    const PRODUCTS_DB = {
+      1: {
+        id:1, name:'iPhone 16 Pro Max', cat:'Smartphones', brand:'Apple',
+        price:1299, oldPrice:1499,
+        imgs:['https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=800&q=80','https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&q=80','https://images.unsplash.com/photo-1512054502232-10a0a035d672?w=800&q=80','https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&q=80'],
+        badge:'new', rating:4.9, reviews:284, stock:'In Stock',
+        colors:[{name:'Space Black',hex:'#1a1a1a'},{name:'Silver',hex:'#c0c0c0'},{name:'Gold',hex:'#c9a94a'},{name:'Deep Purple',hex:'#4a2d6b'}],
+        variants:['128GB','256GB','512GB','1TB'],
+        desc:'The most advanced iPhone ever. With the A18 Pro chip, a 48MP camera system, and a stunning Super Retina XDR display, the iPhone 16 Pro Max sets a new standard for smartphones.',
+        fullDesc:`<h3 style="margin-bottom:1rem">Designed to make a powerful statement.</h3><p style="color:var(--color-muted-2);margin-bottom:1rem;font-weight:300">The iPhone 16 Pro Max features the new A18 Pro chip — our most powerful chip ever — with a 6-core GPU that supports hardware ray tracing for the first time on iPhone. This enables groundbreaking capabilities like Apple Intelligence, the personal intelligence system that understands and creates language and images.</p><p style="color:var(--color-muted-2);margin-bottom:1rem;font-weight:300">The all-new Camera Control lets you easily access camera tools, like zooming in and out or switching between photo and video, in a quick and convenient way. The 48MP Fusion camera enables stunning detail at every zoom level.</p><p style="color:var(--color-muted-2);font-weight:300">With a massive 4685 mAh battery and ProMotion display running at up to 120Hz, the iPhone 16 Pro Max delivers all-day performance that adapts to how you use it.</p>`,
+        keySpecs:[{l:'Display',v:'6.9" Super Retina XDR'},{l:'Chip',v:'A18 Pro'},{l:'Camera',v:'48MP Fusion + 12MP'},{l:'Battery',v:'4685 mAh'},{l:'Storage',v:'Up to 1TB'},{l:'OS',v:'iOS 18'}],
+        fullSpecs:[['Display','6.9-inch Super Retina XDR OLED'],['Resolution','2868 × 1320 pixels'],['Chip','Apple A18 Pro (3nm)'],['RAM','8GB'],['Main Camera','48MP Fusion, f/1.78'],['Front Camera','12MP TrueDepth'],['Battery','4685 mAh'],['Charging','USB-C MagSafe 27W'],['5G','Yes'],['Face ID','Yes'],['Water Resistance','IP68'],['Weight','227g']],
+        reviews:[{name:'Alex K',rating:5,date:'Jan 2025',text:'This is by far the best phone I have ever owned. The camera is absolutely incredible and the battery life lasts me a full day and a half of heavy use.'},{name:'Sarah M',rating:5,date:'Dec 2024',text:'The titanium design feels premium in hand and the ProMotion display is buttery smooth. Worth every penny.'},{name:'James L',rating:4,date:'Dec 2024',text:'Great phone overall. Camera Control is a nice addition. Slightly expensive but you get what you pay for.'}],
+      },
+      default: {
+        id:2, name:'Samsung Galaxy S25 Ultra', cat:'Smartphones', brand:'Samsung',
+        price:1199, oldPrice:null,
+        imgs:['https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=800&q=80','https://images.unsplash.com/photo-1628093462478-cd77db76f66c?w=800&q=80','https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&q=80'],
+        badge:'hot', rating:4.8, reviews:192, stock:'In Stock',
+        colors:[{name:'Titanium Black',hex:'#2a2a2a'},{name:'Titanium Gray',hex:'#888888'},{name:'Titanium Blue',hex:'#1a4a7a'}],
+        variants:['256GB','512GB','1TB'],
+        desc:'The Galaxy S25 Ultra redefines what a smartphone can do with built-in S Pen, Snapdragon 8 Elite processor, and a groundbreaking AI camera system.',
+        fullDesc:`<h3 style="margin-bottom:1rem">Galaxy AI. Now even smarter.</h3><p style="color:var(--color-muted-2);margin-bottom:1rem;font-weight:300">The Galaxy S25 Ultra is engineered for those who demand the absolute best. With the Snapdragon 8 Elite for Galaxy chipset, AI-powered features run faster and more efficiently than ever before.</p><p style="color:var(--color-muted-2);font-weight:300">The integrated S Pen lets you take notes, sketch ideas, and navigate your phone with precision. Combined with the 200MP main camera, you'll capture every detail of every moment.</p>`,
+        keySpecs:[{l:'Display',v:'6.9" Dynamic AMOLED 2X'},{l:'Chip',v:'Snapdragon 8 Elite'},{l:'Camera',v:'200MP + 50MP + 10MP'},{l:'Battery',v:'5000 mAh'},{l:'Storage',v:'Up to 1TB'},{l:'S Pen',v:'Included'}],
+        fullSpecs:[['Display','6.9" Dynamic AMOLED 2X'],['Resolution','3088 × 1440 pixels'],['Chip','Snapdragon 8 Elite for Galaxy'],['RAM','12GB'],['Main Camera','200MP, f/1.7'],['Front Camera','12MP'],['Battery','5000 mAh'],['Charging','45W wired / 15W wireless'],['5G','Yes'],['S Pen','Built-in'],['Water Resistance','IP68'],['Weight','218g']],
+        reviews:[{name:'Mike T',rating:5,date:'Jan 2025',text:'The S25 Ultra is a powerhouse. S Pen is incredibly responsive and the camera system produces stunning shots even in low light.'},{name:'Lisa R',rating:4,date:'Dec 2024',text:'Excellent device. The AI features are genuinely useful, not just gimmicks. Battery life could be slightly better.'}],
+      }
+    };
+
+    const urlId = parseInt(new URLSearchParams(window.location.search).get('id')) || 1;
+    const p = PRODUCTS_DB[urlId] || PRODUCTS_DB.default;
+
+    // Populate
+    document.getElementById('bc-name').textContent = p.name;
+    document.getElementById('detail-cat').textContent = p.cat;
+    document.getElementById('detail-name').textContent = p.name;
+    document.getElementById('detail-stars').textContent = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5-Math.round(p.rating));
+    document.getElementById('detail-reviews').textContent = `(${p.reviews} reviews)`;
+    document.getElementById('detail-stock').textContent = p.stock;
+    document.getElementById('detail-price').textContent = '$' + p.price;
+    if (p.oldPrice) {
+      document.getElementById('detail-old-price').textContent = '$' + p.oldPrice;
+      document.getElementById('detail-discount').textContent = `-${Math.round((1-p.price/p.oldPrice)*100)}%`;
+    }
+    document.getElementById('detail-desc').textContent = p.desc;
+
+    // Gallery
+    document.getElementById('main-img').src = p.imgs[0];
+    document.getElementById('thumbs').innerHTML = p.imgs.map((img,i) => `<div class="gallery-thumb ${i===0?'active':''}" onclick="setMainImg(this,'${img}')"><img src="${img}" alt="${p.name} view ${i+1}" /></div>`).join('');
+
+    function setMainImg(el, src) {
+      document.getElementById('main-img').src = src;
+      document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    // Colors
+    document.getElementById('color-swatches').innerHTML = p.colors.map((c,i) => `<div class="color-swatch ${i===0?'active':''}" style="background:${c.hex}" title="${c.name}" onclick="selectColor(this,'${c.name}')"></div>`).join('');
+    function selectColor(el, name) { document.querySelectorAll('.color-swatch').forEach(s=>s.classList.remove('active')); el.classList.add('active'); document.getElementById('color-name').textContent = name; }
+
+    // Variants
+    document.getElementById('variants').innerHTML = p.variants.map((v,i) => `<button class="size-btn ${i===0?'active':''}" onclick="selectVariant(this)">${v}</button>`).join('');
+    function selectVariant(el) { document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
+
+    // Specs
+    document.getElementById('spec-grid').innerHTML = p.keySpecs.map(s => `<div class="spec-item"><div class="spec-label">${s.l}</div><div class="spec-value">${s.v}</div></div>`).join('');
+    document.getElementById('full-desc').innerHTML = p.fullDesc;
+    document.getElementById('full-specs').innerHTML = p.fullSpecs.map(s => `<div style="padding:0.8rem 1rem;background:var(--color-dark-3);display:flex;justify-content:space-between"><span style="font-size:0.85rem;color:var(--color-muted)">${s[0]}</span><span style="font-size:0.85rem;font-weight:500">${s[1]}</span></div>`).join('');
+
+    // Reviews
+    document.getElementById('avg-rating').textContent = p.rating;
+    document.getElementById('avg-stars').textContent = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5-Math.round(p.rating));
+    document.getElementById('total-reviews').textContent = p.reviews + ' reviews';
+    document.getElementById('reviews-list').innerHTML = p.reviews.map(r => `<div class="review-card"><div class="review-header"><div class="review-meta"><div class="author-avatar" style="width:36px;height:36px;font-size:0.8rem">${r.name.split(' ').map(n=>n[0]).join('')}</div><div><div style="font-weight:600;font-size:0.9rem">${r.name}</div><div class="stars" style="font-size:0.8rem">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div></div></div><span class="review-date">${r.date}</span></div><p class="review-text">${r.text}</p></div>`).join('');
+
+    // Related
+    const relatedImgs = ['https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&q=80','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80','https://images.unsplash.com/photo-1588423771073-b8903fead716?w=600&q=80','https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80'];
+    const relatedProds = [{id:3,name:'Apple Watch Ultra 2',cat:'smartwatches',price:799,img:relatedImgs[0],rating:4.9},{id:4,name:'Sony WH-1000XM5',cat:'headphones',price:349,img:relatedImgs[1],rating:4.8},{id:5,name:'AirPods Pro 3rd Gen',cat:'headphones',price:249,img:relatedImgs[2],rating:4.7},{id:6,name:'Google Pixel 9 Pro',cat:'smartphones',price:999,img:relatedImgs[3],rating:4.6}];
+    document.getElementById('related-grid').innerHTML = relatedProds.map(rp => `<a href="product.html?id=${rp.id}" class="product-card"><div class="product-img"><img src="${rp.img}" alt="${rp.name}" loading="lazy" /></div><div class="product-info"><div class="product-category">${rp.cat}</div><div class="product-name">${rp.name}</div><div class="product-rating"><span class="stars">${'★'.repeat(Math.round(rp.rating))}</span></div><div class="product-price"><span class="price">$${rp.price}</span></div></div></a>`).join('');
+
+    function changeQty(d) { const i=document.getElementById('qty'); i.value=Math.max(1,Math.min(10,parseInt(i.value)+d)); }
+    function handleAddCart() { addToCart(p.id, p.name, p.price, parseInt(document.getElementById('qty').value)); }
+    function handleWishlist() { const on = toggleWishlist(p.id); showToast(on?`Added to wishlist!`:`Removed from wishlist`, on?'success':'info'); }
+  </script>
+</body>
+</html>

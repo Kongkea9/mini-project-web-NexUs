@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Nexus Store</title>
+  <meta name="description" content="Sign in to your Nexus Store account to access orders, wishlist, and exclusive deals." />
+  <link rel="stylesheet" href="/src/output.css" />
+</head>
+<body>
+  <div class="auth-bg"><div class="auth-bg-orb-1"></div><div class="auth-bg-orb-2"></div></div>
+
+  <div style="position:fixed;top:1.5rem;left:2rem;z-index:100">
+    <a href="index.html" class="nav-logo" style="font-family:var(--font-syne);font-weight:800;font-size:1.4rem;background:linear-gradient(135deg,var(--color-accent),var(--color-accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">NEXUS<span style="-webkit-text-fill-color:var(--color-accent-2)">.</span></a>
+  </div>
+  <div style="position:fixed;top:1.5rem;right:2rem;z-index:100">
+    <button class="btn-icon" onclick="toggleTheme()" title="Toggle theme">☀</button>
+  </div>
+
+  <div class="auth-split">
+    <!-- LEFT BRANDING -->
+    <div class="auth-left">
+      <div style="max-width:400px">
+        <div class="section-label" style="margin-bottom:1.5rem">Member Benefits</div>
+        <h2 style="font-size:2rem;font-weight:800;margin-bottom:1rem">Your Personal<br>Tech Universe</h2>
+        <p style="color:var(--color-muted-2);font-weight:300;margin-bottom:3rem">Sign in to unlock exclusive member pricing, track your orders, and get early access to new arrivals.</p>
+        <div>
+          <div class="feature-item">
+            <div class="feature-icon">🚀</div>
+            <div><div style="font-weight:600;margin-bottom:0.2rem">Faster Checkout</div><div style="font-size:0.82rem;color:var(--color-muted)">Saved addresses and payment methods for one-click ordering.</div></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">❤</div>
+            <div><div style="font-weight:600;margin-bottom:0.2rem">Wishlist & Tracking</div><div style="font-size:0.82rem;color:var(--color-muted)">Save items and track every order in real-time from your dashboard.</div></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🏷</div>
+            <div><div style="font-weight:600;margin-bottom:0.2rem">Member-Only Deals</div><div style="font-size:0.82rem;color:var(--color-muted)">Exclusive discounts and early access to flash sales, just for members.</div></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📦</div>
+            <div><div style="font-weight:600;margin-bottom:0.2rem">Order History</div><div style="font-size:0.82rem;color:var(--color-muted)">Full order history with easy reorder and warranty management.</div></div>
+          </div>
+        </div>
+        <div style="margin-top:3rem;padding:1.5rem;background:var(--color-glass);border:1px solid var(--color-glass-border);border-radius:var(--radius-custom)">
+          <div class="stars" style="font-size:0.9rem;margin-bottom:0.5rem">★★★★★</div>
+          <p style="font-size:0.82rem;color:var(--color-muted-2);font-style:italic;margin-bottom:0.8rem">"The member dashboard makes it so easy to manage all my orders and find new deals. Nexus is the only tech store I use."</p>
+          <div style="font-size:0.8rem;font-weight:600">Emily Park — Member since 2022</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div style="display:flex;align-items:center;justify-content:center;padding:2rem;position:relative;z-index:1">
+      <div style="width:100%;max-width:440px">
+        <div style="text-align:center;margin-bottom:2.5rem">
+          <h1 style="font-size:2rem;font-weight:800;margin-bottom:0.4rem">Welcome back</h1>
+          <p style="color:var(--color-muted);font-size:0.9rem">Sign in to your Nexus account</p>
+        </div>
+
+        <div class="social-login" style="margin-bottom:1.5rem">
+          <button class="social-login-btn" onclick="socialLogin('Google')">
+            <span style="font-size:1rem">G</span> Continue with Google
+          </button>
+          <button class="social-login-btn" onclick="socialLogin('Apple')">
+            <span style="font-size:1rem">⌘</span> Continue with Apple
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>or sign in with email</span></div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="login-email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-wrapper">
+              <input type="password" class="form-input" id="login-password" placeholder="••••••••" required autocomplete="current-password" />
+              <span class="input-toggle" onclick="togglePasswordVisibility('login-password', this)">👁</span>
+            </div>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="remember" />
+            <label for="remember">Remember me for 30 days</label>
+          </div>
+          <button type="submit" class="btn-primary" id="login-btn" style="width:100%;justify-content:center;padding:0.9rem;font-size:1rem;border-radius:var(--radius-custom);margin-top:0.5rem">
+            Sign In →
+          </button>
+        </form>
+
+        <div style="margin-top:1.5rem;padding:1rem;background:var(--color-dark-3);border-radius:var(--radius-custom);font-size:0.8rem;color:var(--color-muted)">
+          <strong style="color:var(--color-text-2)">Demo credentials:</strong> any email + any password (6+ chars)
+        </div>
+
+        <div class="auth-switch">Don't have an account? <a href="register.html">Create one free →</a></div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="../javascript//main.js"></script>
+  <script>
+    function togglePasswordVisibility(id, icon) {
+      const input = document.getElementById(id);
+      input.type = input.type === 'password' ? 'text' : 'password';
+      icon.textContent = input.type === 'password' ? '👁' : '🙈';
+    }
+
+    function socialLogin(provider) {
+      showToast(`Connecting to ${provider}...`, 'info');
+      setTimeout(() => { showToast(`Signed in with ${provider}!`); setTimeout(() => { window.location.href = 'index.html'; }, 1000); }, 1500);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      if (password.length < 6) { showToast('Password must be at least 6 characters.', 'error'); return; }
+
+      btn.textContent = 'Signing in...'; btn.disabled = true;
+      setTimeout(() => {
+        localStorage.setItem('nexus-user', JSON.stringify({ email, name: email.split('@')[0] }));
+        showToast('Welcome back! Redirecting...');
+        setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+      }, 1500);
+    }
+
+    // Init theme toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('nexus-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    });
+  </script>
+</body>
+</html>

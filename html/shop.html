@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop — Nexus Store</title>
+    <meta
+      name="description"
+      content="Browse our full collection of premium tech products. Filter by category, price, and brand."
+    />
+    <link rel="stylesheet" href="/src/output.css" />
+  </head>
+  <body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="page-header">
+      <div class="container">
+        <div class="breadcrumb" style="margin-bottom: 1rem">
+          <a href="index.html">Home</a><span class="sep">›</span
+          ><span>Shop</span>
+        </div>
+        <h1>All Products</h1>
+        <p>Discover our full range of premium tech</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <!-- Filter toggle for mobile -->
+        <button
+          class="btn-outline filter-toggle-btn"
+          onclick="
+            document
+              .querySelector('.filter-sidebar')
+              .classList.toggle('visible')
+          "
+          style="margin-bottom: 1rem"
+        >
+          ⚙ Filters
+        </button>
+
+        <div class="shop-layout">
+          <!-- SIDEBAR -->
+          <aside class="filter-sidebar">
+            <div class="filter-card">
+              <div class="filter-title">Categories</div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="all"
+                  onchange="applyFilters()"
+                /><label for="all">All Products</label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="smartphones"
+                  onchange="applyFilters()"
+                /><label for="smartphones">Smartphones (42)</label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="smartwatches"
+                  onchange="applyFilters()"
+                /><label for="smartwatches">Smartwatches (28)</label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="headphones"
+                  onchange="applyFilters()"
+                /><label for="headphones">Headphones (56)</label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="smarthome"
+                  onchange="applyFilters()"
+                /><label for="smarthome">Smart Home (34)</label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="accessories"
+                  onchange="applyFilters()"
+                /><label for="accessories">Accessories (88)</label>
+              </div>
+            </div>
+            <div class="filter-card">
+              <div class="filter-title">Price Range</div>
+              <div class="price-range">
+                <input
+                  type="range"
+                  id="price-range"
+                  min="0"
+                  max="2000"
+                  value="2000"
+                  oninput="updatePrice(this.value)"
+                />
+                <div class="price-labels">
+                  <span>$0</span><span id="price-label">$2000</span>
+                </div>
+              </div>
+            </div>
+            <div class="filter-card">
+              <div class="filter-title">Brand</div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="apple"
+                  onchange="applyFilters()"
+                /><label for="apple">Apple</label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="samsung"
+                  onchange="applyFilters()"
+                /><label for="samsung">Samsung</label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="sony"
+                  onchange="applyFilters()"
+                /><label for="sony">Sony</label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="google"
+                  onchange="applyFilters()"
+                /><label for="google">Google</label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="bose"
+                  onchange="applyFilters()"
+                /><label for="bose">Bose</label>
+              </div>
+            </div>
+            <div class="filter-card">
+              <div class="filter-title">Rating</div>
+              <div class="filter-option">
+                <input type="radio" name="rating" id="r5" /><label for="r5"
+                  >★★★★★ (5 stars)</label
+                >
+              </div>
+              <div class="filter-option">
+                <input type="radio" name="rating" id="r4" /><label for="r4"
+                  >★★★★☆ (4+ stars)</label
+                >
+              </div>
+              <div class="filter-option">
+                <input type="radio" name="rating" id="r3" /><label for="r3"
+                  >★★★☆☆ (3+ stars)</label
+                >
+              </div>
+            </div>
+            <button
+              class="btn-primary"
+              style="width: 100%; justify-content: center; padding: 0.8rem"
+              onclick="applyFilters()"
+            >
+              Apply Filters
+            </button>
+            <button
+              class="btn-outline"
+              style="
+                width: 100%;
+                justify-content: center;
+                padding: 0.8rem;
+                margin-top: 0.5rem;
+              "
+              onclick="resetFilters()"
+            >
+              Clear All
+            </button>
+          </aside>
+
+          <!-- PRODUCT GRID -->
+          <div>
+            <div class="sort-bar">
+              <div class="result-count" id="result-count">
+                Showing 12 of 248 products
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem">
+                <div class="view-toggle">
+                  <button
+                    class="view-btn active"
+                    id="grid-btn"
+                    onclick="setView('grid')"
+                  >
+                    ⊞
+                  </button>
+                  <button
+                    class="view-btn"
+                    id="list-btn"
+                    onclick="setView('list')"
+                  >
+                    ☰
+                  </button>
+                </div>
+                <select id="sort-select" onchange="applyFilters()">
+                  <option value="popular">Most Popular</option>
+                  <option value="newest">Newest First</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Top Rated</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-3" id="product-grid"></div>
+            <div class="pagination">
+              <button class="page-btn active">1</button>
+              <button class="page-btn" onclick="changePage(this, 2)">2</button>
+              <button class="page-btn" onclick="changePage(this, 3)">3</button>
+              <span style="color: var(--color-muted)">...</span>
+              <button class="page-btn" onclick="changePage(this, 21)">
+                21
+              </button>
+              <button class="page-btn" onclick="changePage(this, 'next')">
+                ›
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+      <script src="../javascript/components.js"></script>
+  <script src="../javascript//main.js"></script>
+    <script>
+      const ALL_PRODUCTS = [
+        {
+          id: 1,
+          name: "iPhone 16 Pro Max",
+          cat: "smartphones",
+          brand: "apple",
+          price: 1299,
+          oldPrice: 1499,
+          img: "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=600&q=80",
+          badge: "new",
+          rating: 4.9,
+          reviews: 284,
+        },
+        {
+          id: 2,
+          name: "Samsung Galaxy S25 Ultra",
+          cat: "smartphones",
+          brand: "samsung",
+          price: 1199,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80",
+          badge: "hot",
+          rating: 4.8,
+          reviews: 192,
+        },
+        {
+          id: 3,
+          name: "Apple Watch Ultra 2",
+          cat: "smartwatches",
+          brand: "apple",
+          price: 799,
+          oldPrice: 999,
+          img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&q=80",
+          badge: "sale",
+          rating: 4.9,
+          reviews: 156,
+        },
+        {
+          id: 4,
+          name: "Sony WH-1000XM5",
+          cat: "headphones",
+          brand: "sony",
+          price: 349,
+          oldPrice: 399,
+          img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",
+          badge: null,
+          rating: 4.8,
+          reviews: 421,
+        },
+        {
+          id: 5,
+          name: "AirPods Pro 3rd Gen",
+          cat: "headphones",
+          brand: "apple",
+          price: 249,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1588423771073-b8903fead716?w=600&q=80",
+          badge: "new",
+          rating: 4.7,
+          reviews: 338,
+        },
+        {
+          id: 6,
+          name: "Google Pixel 9 Pro",
+          cat: "smartphones",
+          brand: "google",
+          price: 999,
+          oldPrice: 1099,
+          img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80",
+          badge: null,
+          rating: 4.6,
+          reviews: 145,
+        },
+        {
+          id: 7,
+          name: "Samsung Galaxy Watch 7",
+          cat: "smartwatches",
+          brand: "samsung",
+          price: 449,
+          oldPrice: 499,
+          img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
+          badge: "sale",
+          rating: 4.5,
+          reviews: 203,
+        },
+        {
+          id: 8,
+          name: "Bose QuietComfort 45",
+          cat: "headphones",
+          brand: "bose",
+          price: 279,
+          oldPrice: 329,
+          img: "https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=600&q=80",
+          badge: null,
+          rating: 4.7,
+          reviews: 387,
+        },
+        {
+          id: 9,
+          name: 'iPad Pro M4 13"',
+          cat: "accessories",
+          brand: "apple",
+          price: 1299,
+          oldPrice: null,
+          img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80",
+          badge: "new",
+          rating: 4.9,
+          reviews: 94,
+        },
+        {
+          id: 10,
+          name: "MagSafe Charger Bundle",
+          cat: "accessories",
+          brand: "apple",
+          price: 89,
+          oldPrice: 109,
+          img: "https://images.unsplash.com/photo-1609592806596-b70f5a9e2d7c?w=600&q=80",
+          badge: "sale",
+          rating: 4.6,
+          reviews: 512,
+        },
+        {
+          id: 11,
+          name: "Echo Dot 5th Gen",
+          cat: "smarthome",
+          brand: "amazon",
+          price: 49,
+          oldPrice: 59,
+          img: "https://images.unsplash.com/photo-1543512214-318c7553f230?w=600&q=80",
+          badge: null,
+          rating: 4.4,
+          reviews: 728,
+        },
+        {
+          id: 12,
+          name: "Nest Thermostat",
+          cat: "smarthome",
+          brand: "google",
+          price: 149,
+          oldPrice: 199,
+          img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
+          badge: "sale",
+          rating: 4.5,
+          reviews: 341,
+        },
+      ];
+
+      let maxPrice = 2000;
+      let isListView = false;
+
+      function updatePrice(val) {
+        maxPrice = parseInt(val);
+        document.getElementById("price-label").textContent = "$" + val;
+      }
+
+      function applyFilters() {
+        const sort = document.getElementById("sort-select").value;
+        let filtered = [...ALL_PRODUCTS].filter((p) => p.price <= maxPrice);
+
+        const cats = [
+          "smartphones",
+          "smartwatches",
+          "headphones",
+          "smarthome",
+          "accessories",
+        ].filter((c) => document.getElementById(c)?.checked);
+        if (cats.length)
+          filtered = filtered.filter((p) => cats.includes(p.cat));
+
+        const brands = ["apple", "samsung", "sony", "google", "bose"].filter(
+          (b) => document.getElementById(b)?.checked,
+        );
+        if (brands.length)
+          filtered = filtered.filter((p) => brands.includes(p.brand));
+
+        if (sort === "price-low") filtered.sort((a, b) => a.price - b.price);
+        else if (sort === "price-high")
+          filtered.sort((a, b) => b.price - a.price);
+        else if (sort === "rating")
+          filtered.sort((a, b) => b.rating - a.rating);
+        else if (sort === "newest") filtered.reverse();
+
+        renderShopProducts(filtered);
+        document.getElementById("result-count").textContent =
+          `Showing ${filtered.length} of 248 products`;
+      }
+
+      function renderShopProducts(products) {
+        const grid = document.getElementById("product-grid");
+        if (!products.length) {
+          grid.innerHTML =
+            '<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--color-muted)">No products found. Try adjusting your filters.</div>';
+          return;
+        }
+        grid.innerHTML = products
+          .map(
+            (p) => `
+        <a href="product.html?id=${p.id}" class="product-card reveal">
+          <div class="product-img">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            ${p.badge ? `<span class="product-badge ${p.badge === "sale" ? "sale" : p.badge === "new" ? "new" : ""}">${p.badge}</span>` : ""}
+            <div class="product-actions">
+              <button class="product-action-btn" onclick="event.preventDefault();addToCart(${p.id},'${p.name}',${p.price})" title="Add to cart">🛒</button>
+              <button class="product-action-btn" onclick="event.preventDefault();toggleWishlist(${p.id})" title="Wishlist">♡</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">${p.cat}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-rating">
+              <span class="stars">${"★".repeat(Math.round(p.rating))}${"☆".repeat(5 - Math.round(p.rating))}</span>
+              <span class="rating-count">(${p.reviews})</span>
+            </div>
+            <div class="product-price">
+              <span class="price">$${p.price}</span>
+              ${p.oldPrice ? `<span class="price-old">$${p.oldPrice}</span><span class="price-discount">-${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : ""}
+            </div>
+          </div>
+        </a>`,
+          )
+          .join("");
+        initReveal();
+      }
+
+      function setView(mode) {
+        isListView = mode === "list";
+        document
+          .getElementById("product-grid")
+          .classList.toggle("list-view", isListView);
+        document
+          .getElementById("grid-btn")
+          .classList.toggle("active", !isListView);
+        document
+          .getElementById("list-btn")
+          .classList.toggle("active", isListView);
+      }
+
+      function resetFilters() {
+        document
+          .querySelectorAll(".filter-sidebar input[type=checkbox]")
+          .forEach((c) => (c.checked = false));
+        document
+          .querySelectorAll(".filter-sidebar input[type=radio]")
+          .forEach((r) => (r.checked = false));
+        maxPrice = 2000;
+        document.getElementById("price-range").value = 2000;
+        document.getElementById("price-label").textContent = "$2000";
+        applyFilters();
+      }
+
+      function changePage(btn, page) {
+        document
+          .querySelectorAll(".page-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Init with URL params
+      const urlCat = new URLSearchParams(window.location.search).get("cat");
+      if (urlCat) {
+        const el = document.getElementById(urlCat);
+        if (el) el.checked = true;
+      }
+      applyFilters();
+    </script>
+  </body>
+</html>
