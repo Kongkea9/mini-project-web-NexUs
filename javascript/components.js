@@ -91,7 +91,7 @@ const FOOTER_HTML = `
     </div>
     <div class="footer-bottom">
       <p>© 2026 Nexus Store. All rights reserved.</p>
-      <p>Made with ♥ for tech lovers</p>
+     
     </div>
   </div>
 </footer>
